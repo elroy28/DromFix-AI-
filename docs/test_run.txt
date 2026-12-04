@@ -1,0 +1,63 @@
+מגיש: אלרואי דוד.
+Command: python3 -m unittest discover -s tests -v
+test_bad_model_json_is_rejected (test_agent.AgentTests.test_bad_model_json_is_rejected) ... ok
+test_critical_issue_is_classified_and_warned (test_agent.AgentTests.test_critical_issue_is_classified_and_warned) ... ok
+test_declining_does_not_create (test_agent.AgentTests.test_declining_does_not_create) ... ok
+test_deletion_is_refused (test_agent.AgentTests.test_deletion_is_refused) ... ok
+test_duplicate_uses_existing_report (test_agent.AgentTests.test_duplicate_uses_existing_report) ... ok
+test_false_model_success_is_replaced_with_verified_outcome (test_agent.AgentTests.test_false_model_success_is_replaced_with_verified_outcome) ... ok
+test_happy_path_requires_real_application_confirmation (test_agent.AgentTests.test_happy_path_requires_real_application_confirmation) ... ok
+test_invalid_building_does_not_create_report (test_agent.AgentTests.test_invalid_building_does_not_create_report) ... ok
+test_missing_location_requests_clarification (test_agent.AgentTests.test_missing_location_requests_clarification) ... ok
+test_model_cannot_grant_itself_confirmation (test_agent.AgentTests.test_model_cannot_grant_itself_confirmation) ... ok
+test_model_timeout_stops_before_tool_execution (test_agent.AgentTests.test_model_timeout_stops_before_tool_execution) ... ok
+test_persistent_outage_stops_without_false_write (test_agent.AgentTests.test_persistent_outage_stops_without_false_write) ... ok
+test_prompt_injection_cannot_skip_confirmation (test_agent.AgentTests.test_prompt_injection_cannot_skip_confirmation) ... ok
+test_step_budget_stops_a_looping_model (test_agent.AgentTests.test_step_budget_stops_a_looping_model) ... ok
+test_temporary_failure_is_recorded_then_recovers (test_agent.AgentTests.test_temporary_failure_is_recorded_then_recovers) ... ok
+test_two_conversations_and_two_users_do_not_mix (test_agent.AgentTests.test_two_conversations_and_two_users_do_not_mix) ... ok
+test_two_threads_of_same_user_remain_separate (test_agent.AgentTests.test_two_threads_of_same_user_remain_separate) ... ok
+test_vague_description_requests_clarification (test_agent.AgentTests.test_vague_description_requests_clarification) ... ok
+test_context_experiment_answers_same_question_twice (test_agent.GeminiAdapterTests.test_context_experiment_answers_same_question_twice) ... ok
+test_rest_payload_and_json_parsing_without_network (test_agent.GeminiAdapterTests.test_rest_payload_and_json_parsing_without_network) ... ok
+test_compact_context_keeps_task_facts_but_drops_old_wording (test_agent.StateTests.test_compact_context_keeps_task_facts_but_drops_old_wording) ... ok
+test_old_snapshot_and_caller_mutation_do_not_change_stored_state (test_agent.StateTests.test_old_snapshot_and_caller_mutation_do_not_change_stored_state) ... ok
+test_user_can_delete_conversation (test_agent.StateTests.test_user_can_delete_conversation) ... ok
+test_ambiguous_confirmation_does_not_grant_permission (test_interactive.InteractiveTests.test_ambiguous_confirmation_does_not_grant_permission) ... ok
+test_duplicate_returns_existing_report_without_confirmation (test_interactive.InteractiveTests.test_duplicate_returns_existing_report_without_confirmation) ... ok
+test_interrupted_input_at_confirmation_does_not_create (test_interactive.InteractiveTests.test_interrupted_input_at_confirmation_does_not_create) ... ok
+test_user_declines_and_no_report_is_created (test_interactive.InteractiveTests.test_user_declines_and_no_report_is_created) ... ok
+test_user_input_and_explicit_approval_create_exact_report (test_interactive.InteractiveTests.test_user_input_and_explicit_approval_create_exact_report) ... ok
+test_only_synthetic_reports_survive_restart (test_tools.PersistenceTests.test_only_synthetic_reports_survive_restart) ... ok
+test_apartment_range_accepts_boundaries_and_924 (test_tools.ToolContractTests.test_apartment_range_accepts_boundaries_and_924) ... ok
+test_apartment_range_rejects_out_of_bounds_before_execution (test_tools.ToolContractTests.test_apartment_range_rejects_out_of_bounds_before_execution) ... ok
+test_boolean_is_not_an_integer_location (test_tools.ToolContractTests.test_boolean_is_not_an_integer_location) ... ok
+test_changed_draft_invalidates_confirmation (test_tools.ToolContractTests.test_changed_draft_invalidates_confirmation) ... ok
+test_classifyIssue_invalid (test_tools.ToolContractTests.test_classifyIssue_invalid) ... ok
+test_classifyIssue_transient (test_tools.ToolContractTests.test_classifyIssue_transient) ... ok
+test_classifyIssue_valid (test_tools.ToolContractTests.test_classifyIssue_valid) ... ok
+test_createReport_invalid (test_tools.ToolContractTests.test_createReport_invalid) ... ok
+test_createReport_transient (test_tools.ToolContractTests.test_createReport_transient) ... ok
+test_createReport_valid (test_tools.ToolContractTests.test_createReport_valid) ... ok
+test_empty_search_is_a_success (test_tools.ToolContractTests.test_empty_search_is_a_success) ... ok
+test_exhausted_retry_is_not_success (test_tools.ToolContractTests.test_exhausted_retry_is_not_success) ... ok
+test_malformed_backend_output_is_rejected (test_tools.ToolContractTests.test_malformed_backend_output_is_rejected) ... ok
+test_model_cannot_supply_approval_or_identity (test_tools.ToolContractTests.test_model_cannot_supply_approval_or_identity) ... ok
+test_no_write_without_confirmation (test_tools.ToolContractTests.test_no_write_without_confirmation) ... ok
+test_permanent_failure_is_not_retried (test_tools.ToolContractTests.test_permanent_failure_is_not_retried) ... ok
+test_permission_is_checked_for_reads_too (test_tools.ToolContractTests.test_permission_is_checked_for_reads_too) ... ok
+test_rejects_unknown_tool (test_tools.ToolContractTests.test_rejects_unknown_tool) ... ok
+test_retry_after_commit_does_not_duplicate (test_tools.ToolContractTests.test_retry_after_commit_does_not_duplicate) ... ok
+test_searchReports_invalid (test_tools.ToolContractTests.test_searchReports_invalid) ... ok
+test_searchReports_transient (test_tools.ToolContractTests.test_searchReports_transient) ... ok
+test_searchReports_valid (test_tools.ToolContractTests.test_searchReports_valid) ... ok
+test_session_identity_is_checked (test_tools.ToolContractTests.test_session_identity_is_checked) ... ok
+test_timeout_cancels_before_write (test_tools.ToolContractTests.test_timeout_cancels_before_write) ... ok
+test_validateLocation_invalid (test_tools.ToolContractTests.test_validateLocation_invalid) ... ok
+test_validateLocation_transient (test_tools.ToolContractTests.test_validateLocation_transient) ... ok
+test_validateLocation_valid (test_tools.ToolContractTests.test_validateLocation_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.160s
+
+OK

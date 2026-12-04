@@ -1,0 +1,635 @@
+{
+  "validateLocation": {
+    "description": "Check a synthetic dorm location before searching or creating a report. Read only.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "apartment": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            },
+            "room": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "building",
+            "apartment",
+            "room"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "valid": {
+                  "type": "boolean"
+                },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "building": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9
+                    },
+                    "apartment": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 999
+                    },
+                    "room": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4
+                    }
+                  },
+                  "required": [
+                    "building",
+                    "apartment",
+                    "room"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "valid",
+                "location"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "error"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "type",
+                "message",
+                "retryable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "name": "validateLocation",
+    "simulated": true,
+    "max_attempts": 2,
+    "timeout_seconds": 2
+  },
+  "searchReports": {
+    "description": "Find open synthetic reports of the same issue category at this exact location. No resident data.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "apartment": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            },
+            "room": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "building",
+            "apartment",
+            "room"
+          ],
+          "additionalProperties": false
+        },
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "location",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "reports": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "location": {
+                        "type": "object",
+                        "properties": {
+                          "building": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9
+                          },
+                          "apartment": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 999
+                          },
+                          "room": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4
+                          }
+                        },
+                        "required": [
+                          "building",
+                          "apartment",
+                          "room"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 500
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "water",
+                          "electricity",
+                          "air_conditioning",
+                          "other"
+                        ]
+                      },
+                      "severity": {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "urgent",
+                          "critical"
+                        ]
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "open"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "location",
+                      "description",
+                      "category",
+                      "severity",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "reports"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "error"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "type",
+                "message",
+                "retryable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "name": "searchReports",
+    "simulated": true,
+    "max_attempts": 2,
+    "timeout_seconds": 2
+  },
+  "classifyIssue": {
+    "description": "Simulated local classification of a maintenance description, not a trained model or safety diagnosis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "water",
+                    "electricity",
+                    "air_conditioning",
+                    "other"
+                  ]
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "urgent",
+                    "critical"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "severity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "error"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "type",
+                "message",
+                "retryable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "name": "classifyIssue",
+    "simulated": true,
+    "max_attempts": 2,
+    "timeout_seconds": 2
+  },
+  "createReport": {
+    "description": "Create one synthetic report only after application-verified location, duplicate search, classification and explicit user confirmation. Identity and approval are never model arguments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "apartment": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
+            },
+            "room": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "building",
+            "apartment",
+            "room"
+          ],
+          "additionalProperties": false
+        },
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "water",
+            "electricity",
+            "air_conditioning",
+            "other"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "urgent",
+            "critical"
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "description",
+        "category",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "building": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9
+                        },
+                        "apartment": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 999
+                        },
+                        "room": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4
+                        }
+                      },
+                      "required": [
+                        "building",
+                        "apartment",
+                        "room"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 500
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "water",
+                        "electricity",
+                        "air_conditioning",
+                        "other"
+                      ]
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "urgent",
+                        "critical"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "open"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "location",
+                    "description",
+                    "category",
+                    "severity",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "report"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "error"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "type",
+                "message",
+                "retryable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "name": "createReport",
+    "simulated": true,
+    "max_attempts": 2,
+    "timeout_seconds": 2
+  }
+}

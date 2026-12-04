@@ -1,0 +1,9 @@
+[
+  {
+    "location": {"building": 1, "apartment": 101, "room": 1},
+    "description": "מזגן לא מקרר — דיווח סינתטי",
+    "category": "air_conditioning",
+    "severity": "normal",
+    "status": "open"
+  }
+]

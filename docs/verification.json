@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-04",
+  "authors": [
+    "אלרואי דוד"
+  ],
+  "python": "3.14.3",
+  "platform": "Darwin",
+  "unittest": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "tests_run": 63,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "context_experiment": "actually executed with deterministic mock; see context_comparison.json",
+  "traces": "actually generated from synthetic scripted runs",
+  "notebook": {
+    "code_cells_syntax_checked": 6,
+    "executed_in_colab": false,
+    "git_clone_verified": false
+  },
+  "configuration_helper": "validated on disposable synthetic repository URL and partner fixture; no network access",
+  "pytest": {
+    "executed": false,
+    "reason": "package not installed; pip could not resolve package server from this environment"
+  },
+  "gemini_live": {
+    "executed": false,
+    "adapter_test": "HTTP response mocked in test_rest_payload_and_json_parsing_without_network"
+  },
+  "remaining": [
+    "DormFix selected by user; compare with approved proposal and lecturer feedback if provided",
+    "individual contribution table completed from observed actions; confirm course policy for individual submission",
+    "confirm course dependency version",
+    "run clean Colab notebook and pytest",
+    "submit accessible repository URL and final commit hash"
+  ],
+  "repository_url": "https://github.com/elroy28/DromFix-AI-",
+  "user_reported_verification": {
+    "demo": {
+      "command": "python3 -m src.agent",
+      "result": "synthetic report id 2, water, urgent, open; all four tools succeeded",
+      "evidence": "terminal output supplied by user in conversation"
+    },
+    "unittest": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "tests_run": 49,
+      "seconds": 0.099,
+      "result": "OK",
+      "evidence": "terminal summary supplied by user in conversation"
+    }
+  },
+  "interactive": {
+    "new_tests": 5,
+    "all_tests_passed": true,
+    "command": "python3 -m src.interactive",
+    "user_rerun_pending": true
+  },
+  "apartment_validation_fix": {
+    "allowed_range": [
+      1,
+      999
+    ],
+    "accepted_examples": [
+      1,
+      924,
+      999
+    ],
+    "rejected_examples": [
+      0,
+      1000
+    ],
+    "interactive_creation_with_924": "passed; synthetic example location, not a resident record"
+  },
+  "unicode_fix": {
+    "surrogate_digest_crash": "regression passed",
+    "escaped_hebrew_input": "losslessly recovered when valid UTF-8",
+    "unrecoverable_input": "rejected and prompted again",
+    "malformed_tool_text": "rejected before execution",
+    "anaconda": {
+      "interpreter": "/opt/anaconda3/bin/python3",
+      "version": "Python 3.13.5",
+      "result": "61 tests OK"
+    },
+    "interactive_command": "Hebrew description and confirmation tested successfully"
+  },
+  "report_list": {
+    "display": "existing and new reports together after each result; list command available",
+    "tests": "new report displayed with seed; listing creates no report",
+    "storage": "in-memory for one interactive invocation"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model": "deterministic-mock (not an LLM)",
+  "question": "באיזה בניין, דירה וחדר דיווחתי על התקלה?",
+  "expected": "בניין 2, דירה 102, חדר 2",
+  "results": [
+    {
+      "strategy": "full",
+      "messages": 24,
+      "characters": 2646,
+      "answer": "בניין 2, דירה 102, חדר 2",
+      "correct": true,
+      "lost": "אין"
+    },
+    {
+      "strategy": "compact",
+      "messages": 6,
+      "characters": 892,
+      "answer": "בניין 2, דירה 102, חדר 2",
+      "correct": true,
+      "lost": "מועד תחילת הנזילה (אתמול בבוקר) ונוסח ההודעות הישנות"
+    }
+  ],
+  "limitation": "מודל מדומה דטרמיניסטי ענה בפועל על אותה שאלה בשני ההקשרים; אין כאן מדידת איכות LLM או טוקנים."
+}

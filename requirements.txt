@@ -1,0 +1,2 @@
+# Runtime uses only the Python standard library. Confirm this test version against the course notebook.
+pytest==8.3.5
