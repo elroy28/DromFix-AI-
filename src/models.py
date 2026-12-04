@@ -10,7 +10,9 @@ from .tools import CONTRACTS
 
 
 class ModelError(Exception):
-    pass
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
 
 
 class MockModel:
@@ -64,7 +66,7 @@ class GeminiModel:
     """Optional model decision-making. It cannot grant identity, permissions or approval."""
     def __init__(self, api_key, model=None):
         self.api_key = api_key
-        self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
         if not re.fullmatch(r"[a-zA-Z0-9._-]+", self.model):
             raise ValueError("invalid Gemini model identifier")
         self.name = self.model
@@ -97,7 +99,7 @@ class GeminiModel:
             text = "".join(part.get("text", "") for part in parts if not part.get("thought"))
             return json.loads(text)
         except HTTPError as exc:
-            raise ModelError(f"Gemini HTTP {exc.code}; no model result") from None
+            raise ModelError(f"Gemini HTTP {exc.code}; no model result", status_code=exc.code) from None
         except (URLError, TimeoutError, KeyError, IndexError, ValueError):
             raise ModelError("Gemini unavailable or returned an invalid response") from None
 

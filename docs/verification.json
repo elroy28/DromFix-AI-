@@ -7,7 +7,7 @@
   "platform": "Darwin",
   "unittest": {
     "command": "python3 -m unittest discover -s tests -v",
-    "tests_run": 63,
+    "tests_run": 65,
     "failures": 0,
     "errors": 0,
     "passed": true
@@ -25,15 +25,20 @@
     "reason": "package not installed; pip could not resolve package server from this environment"
   },
   "gemini_live": {
-    "executed": false,
-    "adapter_test": "HTTP response mocked in test_rest_payload_and_json_parsing_without_network"
+    "executed": true,
+    "model": "gemini-3.1-flash-lite",
+    "environment": "Google Colab",
+    "result": "confirmation followed by verified synthetic report id 2, water, urgent, open",
+    "confirmation": "scripted synthetic approval in demo, not a real tenant approval",
+    "prior_diagnostics": {
+      "gemini-2.5-flash": 404,
+      "gemini-3.8-flash": "503 on two attempts"
+    }
   },
   "remaining": [
-    "DormFix selected by user; compare with approved proposal and lecturer feedback if provided",
-    "individual contribution table completed from observed actions; confirm course policy for individual submission",
-    "confirm course dependency version",
-    "run clean Colab notebook and pytest",
-    "submit accessible repository URL and final commit hash"
+    "confirm lecturer policy for individual submission and course dependency version",
+    "push latest update and verify fresh Colab Run all",
+    "review and merge PR if desired; submit final repository URL and commit hash"
   ],
   "repository_url": "https://github.com/elroy28/DromFix-AI-",
   "user_reported_verification": {
@@ -88,5 +93,19 @@
     "display": "existing and new reports together after each result; list command available",
     "tests": "new report displayed with seed; listing creates no report",
     "storage": "in-memory for one interactive invocation"
+  },
+  "colab": {
+    "observed_run": true,
+    "runtime_source_commit": "bffb14a958e1cfb29e027a2ae7d6a49e340e7247",
+    "pytest_returncode": 0,
+    "mock_transient_demo": "passed",
+    "context_comparison": "both answers correct; 2646 versus 892 characters",
+    "final_updated_notebook_clean_run_pending": true
+  },
+  "notebook_sync_verification": {
+    "method": "actual local Git fixture with two consecutive upstream commits",
+    "latest_version_loaded": true,
+    "old_checkout_preserved": true,
+    "old_project_module_cache_removed": true
   }
 }

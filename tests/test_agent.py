@@ -203,6 +203,29 @@ class StateTests(unittest.TestCase):
 
 
 class GeminiAdapterTests(unittest.IsolatedAsyncioTestCase):
+    async def test_default_real_model_is_the_verified_flash_lite_model(self):
+        from unittest.mock import patch
+        from src.models import choose_model
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "FAKE-TEST-KEY"}, clear=True):
+            self.assertEqual(choose_model().name, "gemini-3.1-flash-lite")
+
+    async def test_service_error_preserves_sanitized_http_status(self):
+        from src.models import ModelError
+        class UnavailableModel(MockModel):
+            async def decide(self, context):
+                raise ModelError("Gemini HTTP 404; no model result", status_code=404)
+        agent = Agent(model=UnavailableModel())
+        try:
+            session = Session("synthetic-diagnostic")
+            agent.start(session, "diagnostic", **DRAFT)
+            result = await agent.run(session, "diagnostic")
+            self.assertEqual(result["kind"], "model_error")
+            self.assertEqual(result["error"]["http_status"], 404)
+            self.assertIsNone(result["verified_report"])
+            self.assertEqual(agent.runner.calls, {})
+        finally:
+            agent.runner.store.close()
+
     async def test_context_experiment_answers_same_question_twice(self):
         from src.evaluation import compare_context
         experiment = await compare_context()

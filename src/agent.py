@@ -69,7 +69,12 @@ class Agent:
             context = build_context(state, strategy)
             try:
                 action = check_action(await asyncio.wait_for(self.model.decide(context), self.model_timeout))
-            except (ModelError, asyncio.TimeoutError, ValueError, TypeError):
+            except ModelError as exc:
+                result = {"kind": "model_error", "text": "רכיב ההחלטה נכשל; לא נטען שנפתחה קריאה.",
+                          "error": {"type": "model_service_error", "message": str(exc),
+                                    "http_status": exc.status_code}}
+                break
+            except (asyncio.TimeoutError, ValueError, TypeError):
                 result = {"kind": "model_error", "text": "רכיב ההחלטה נכשל; לא נטען שנפתחה קריאה."}
                 break
             state = apply_event(state, "decision", action)
