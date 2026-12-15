@@ -92,13 +92,53 @@ class GraphTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.runner.calls["createReport"], 2)
         self.assertEqual(len(self.runner.store.all()), 2)
 
-    async def test_eight_step_budget_stops_repeating_model(self):
+    async def test_repeated_successful_call_stops_before_second_execution(self):
         agent = GraphAgent(model=LoopModel(), runner=self.runner)
         result = await self.start(agent=agent)
-        self.assertEqual(result["state"]["result"]["kind"], "budget_exhausted")
-        self.assertEqual(result["state"]["step"], 8)
-        self.assertEqual(self.runner.calls["validateLocation"], 8)
+        self.assertEqual(result["state"]["result"]["kind"], "loop_detected")
+        self.assertEqual(result["state"]["step"], 2)
+        self.assertEqual(self.runner.calls["validateLocation"], 1)
         self.assertEqual(len(self.runner.store.all()), 1)
+
+    async def test_tool_budget_checked_before_retry(self):
+        self.runner.faults = {"searchReports": ["transient"]}
+        agent = GraphAgent(runner=self.runner, max_tool_steps=2)
+        result = await self.start(agent=agent)
+        self.assertEqual(result["state"]["result"]["kind"], "budget_exhausted")
+        self.assertEqual(result["state"]["tool_step"], 2)
+        self.assertEqual(self.runner.calls["searchReports"], 1)
+        self.assertEqual(len(self.runner.store.all()), 1)
+
+    async def test_retry_counts_as_tool_attempt_but_is_not_a_successful_repeat(self):
+        self.runner.faults = {"searchReports": ["transient"]}
+        await self.start()
+        completed = await self.approve()
+        self.assertEqual(completed["state"]["tool_step"], 5)
+        self.assertEqual(completed["state"]["cursor"], 4)
+        self.assertEqual(len(completed["state"]["done_calls"]), 4)
+
+    async def test_tool_budget_precedes_loop_detection(self):
+        agent = GraphAgent(model=LoopModel(), runner=self.runner, max_tool_steps=1)
+        result = await self.start(agent=agent)
+        self.assertEqual(result["state"]["result"]["kind"], "budget_exhausted")
+        self.assertEqual(self.runner.calls["validateLocation"], 1)
+
+    async def test_tool_budget_survives_human_resume(self):
+        agent = GraphAgent(runner=self.runner, max_tool_steps=3)
+        await self.start(agent=agent)
+        result = await self.approve(agent=agent)
+        self.assertEqual(result["state"]["result"]["kind"], "budget_exhausted")
+        self.assertEqual(result["state"]["tool_step"], 3)
+        self.assertNotIn("createReport", self.runner.calls)
+
+    async def test_plan_enforces_dependency_order(self):
+        class OutOfOrder:
+            name = "out-of-order-mock"
+            async def decide(self, context):
+                return {"kind": "tool", "name": "classifyIssue", "args": {"description": "יש נזילה מהברז"}}
+        result = await self.start(agent=GraphAgent(model=OutOfOrder(), runner=self.runner))
+        self.assertEqual(result["state"]["result"]["kind"], "policy_error")
+        self.assertFalse(self.runner.audit)
 
     async def test_budget_is_preserved_across_human_resume(self):
         agent = GraphAgent(runner=self.runner, max_steps=4)

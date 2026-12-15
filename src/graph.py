@@ -26,6 +26,21 @@ def merge_observations(previous, update):
     return {} if update is None else {**previous, **update}
 
 
+def merge_done_calls(previous, update):
+    return [] if update is None else previous + update
+
+
+def maintenance_plan():
+    """An inspectable plan: ordered tools, data dependencies and approval gate."""
+    return [
+        {"tool": "validateLocation", "inputs": ["draft.location"], "depends_on": [], "needs_approval": False},
+        {"tool": "searchReports", "inputs": ["draft"], "depends_on": ["validateLocation"], "needs_approval": False},
+        {"tool": "classifyIssue", "inputs": ["draft.description"], "depends_on": ["searchReports"], "needs_approval": False},
+        {"tool": "createReport", "inputs": ["draft", "observations.classifyIssue.data"],
+         "depends_on": ["validateLocation", "searchReports", "classifyIssue"], "needs_approval": True},
+    ]
+
+
 class GraphState(TypedDict):
     thread_id: str
     user_id: str
@@ -33,8 +48,14 @@ class GraphState(TypedDict):
     observations: Annotated[dict, merge_observations]
     messages: Annotated[list[dict], operator.add]
     events: Annotated[list[dict], operator.add]
+    done_calls: Annotated[list[str], merge_done_calls]
+    plan: list[dict]
+    cursor: int
     step: int
     max_steps: int
+    tool_step: int
+    max_tool_steps: int
+    budget_reason: str
     approved_digest: str | None
     request_token: str
     status: str
@@ -76,7 +97,8 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
     def budget(state):
         exhausted = state["step"] >= state["max_steps"]
         return dict(event("budget", step=state["step"], exhausted=exhausted),
-                    status="budget_exhausted" if exhausted else "running")
+                    status="budget_exhausted" if exhausted else "running",
+                    budget_reason="model_decisions" if exhausted else "")
 
     async def decide(state):
         step = state["step"] + 1
@@ -98,6 +120,14 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
 
     async def execute_tool(state):
         action, draft = state["action"], state["draft"]
+        # Course order: budget first, repeated successful call second,
+        # prerequisites/approval next, and only then tool execution.
+        if state["tool_step"] >= state["max_tool_steps"]:
+            return dict(event("tools", rejected="budget_exhausted"),
+                        status="budget_exhausted", budget_reason="tool_attempts")
+        signature = digest({"tool": action["name"], "args": action["args"]})
+        if signature in state["done_calls"]:
+            return dict(event("tools", rejected="loop_detected", tool=action["name"]), status="loop_detected")
         expected = {
             "validateLocation": {"location": draft.get("location")},
             "searchReports": draft,
@@ -105,11 +135,29 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
             "createReport": dict(draft, **state["observations"].get("classifyIssue", {}).get("data", {})),
         }
         name = action["name"]
-        if name not in CONTRACTS or action["args"] != expected.get(name):
+        cursor = state["cursor"]
+        if (name not in CONTRACTS or action["args"] != expected.get(name)
+                or cursor >= len(state["plan"]) or name != state["plan"][cursor]["tool"]):
             return dict(event("tools", rejected=True, tool=name), status="policy_error")
+        used = state["tool_step"]
+
+        def reserve_attempt():
+            nonlocal used
+            if used >= state["max_tool_steps"]:
+                return False
+            used += 1
+            return True
+
         observation = await runner.execute(name, action["args"],
-                                           Session(state["user_id"]), legacy_state(state))
+                                           Session(state["user_id"]), legacy_state(state),
+                                           before_attempt=reserve_attempt)
+        successful = observation["status"] == "ok"
+        exhausted = observation.get("error", {}).get("type") == "budget_exhausted"
         return dict(event("tools", tool=name, execution=deepcopy(runner.audit[-1])),
+                    tool_step=used, cursor=cursor + int(successful),
+                    done_calls=[signature] if successful else [],
+                    status="budget_exhausted" if exhausted else "running",
+                    budget_reason="tool_attempts" if exhausted else "",
                     observations={name: observation}, messages=[{
                         "role": "tool", "content": json.dumps({"name": name, "result": observation}, ensure_ascii=False)}])
 
@@ -128,6 +176,7 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
         draft = {**state["draft"], **deepcopy(response)}
         return dict(event("clarification", accepted=True, fields=list(response)),
                     draft=draft, observations=None, approved_digest=None,
+                    done_calls=None, plan=maintenance_plan(), cursor=0,
                     request_token=uuid.uuid4().hex,
                     messages=[{"role": "user", "content": json.dumps(response, ensure_ascii=False)}])
 
@@ -154,7 +203,11 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
     def finish(state):
         status = state["status"]
         texts = {
-            "budget_exhausted": f"תקציב {state['max_steps']} החלטות המודל מוצה; הריצה נעצרה באופן מבוקר.",
+            "budget_exhausted": (
+                f"תקציב {state['max_tool_steps']} ניסיונות הכלים מוצה; הריצה נעצרה באופן מבוקר."
+                if state["budget_reason"] == "tool_attempts" else
+                f"תקציב {state['max_steps']} החלטות המודל מוצה; הריצה נעצרה באופן מבוקר."),
+            "loop_detected": "זוהתה חזרה על קריאת כלי שכבר הצליחה; הריצה נעצרה לפני ביצוע נוסף.",
             "model_error": "רכיב ההחלטה נכשל; תוצאת האחסון נבדקת בנפרד.",
             "policy_error": "הפעולה נעצרה עקב קלט או הרשאה שאינם תקינים.",
         }
@@ -164,7 +217,8 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
         text = texts.get(status, verified_final(legacy_state(state)))
         if status in texts and verified:
             text += " " + verified_final(legacy_state(state))
-        result = {"kind": kind, "text": text, "verified_report": verified, "steps": state["step"]}
+        result = {"kind": kind, "text": text, "verified_report": verified,
+                  "steps": state["step"], "tool_steps": state["tool_step"]}
         return dict(event("finish", result=result), status=kind, result=result)
 
     graph = StateGraph(GraphState)
@@ -185,12 +239,16 @@ def build_graph(model=None, runner=None, checkpointer=None, model_timeout=15):
 
 class GraphAgent:
     """Trusted application boundary around checkpoint ownership and human input."""
-    def __init__(self, model=None, runner=None, checkpointer=None, max_steps=8, model_timeout=15):
+    def __init__(self, model=None, runner=None, checkpointer=None, max_steps=8, model_timeout=15,
+                 max_tool_steps=8):
         if type(max_steps) is not int or not 1 <= max_steps <= 100:
             raise ValueError("max_steps must be an integer in 1..100")
+        if type(max_tool_steps) is not int or not 1 <= max_tool_steps <= 100:
+            raise ValueError("max_tool_steps must be an integer in 1..100")
         self.runner = runner if runner is not None else ToolRunner()
         self.model = model if model is not None else MockModel()
         self.max_steps = max_steps
+        self.max_tool_steps = max_tool_steps
         self.graph = build_graph(self.model, self.runner, checkpointer, model_timeout)
         self.traces = []
 
@@ -224,7 +282,9 @@ class GraphAgent:
             draft["location"] = deepcopy(location)
         initial = {"thread_id": thread_id, "user_id": session.user_id, "draft": draft,
                    "observations": {}, "messages": [{"role": "user", "content": json.dumps(draft, ensure_ascii=False)}],
-                   "events": [], "step": 0, "max_steps": self.max_steps,
+                   "events": [], "done_calls": [], "plan": maintenance_plan(), "cursor": 0,
+                   "step": 0, "max_steps": self.max_steps, "tool_step": 0,
+                   "max_tool_steps": self.max_tool_steps, "budget_reason": "",
                    "approved_digest": None, "request_token": uuid.uuid4().hex,
                    "status": "running", "action": {}, "result": {}}
         return await self._stream(initial, thread_id)

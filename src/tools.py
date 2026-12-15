@@ -228,7 +228,7 @@ class ToolRunner:
             data = {"unexpected": True}
         return ok(data)
 
-    async def execute(self, name, args, session, state):
+    async def execute(self, name, args, session, state, before_attempt=None):
         started = time.monotonic()
         entry = {"tool": name, "args": deepcopy(args), "decision": "rejected", "attempts": 0,
                  "events": [], "simulated": True}
@@ -242,6 +242,12 @@ class ToolRunner:
         else:
             entry["decision"] = "executed"
             for attempt in range(1, 3):  # original proposal: at most one retry
+                # The graph may reserve a budget unit before EVERY attempt,
+                # including a retry. Legacy callers keep the original behavior.
+                if before_attempt is not None and not before_attempt():
+                    result = error("budget_exhausted", "tool-attempt budget exhausted")
+                    entry["events"].append({"attempt": attempt, "status": "budget_exhausted"})
+                    break
                 entry["attempts"] = attempt
                 self.calls[name] = self.calls.get(name, 0) + 1
                 faults = self.faults.get(name, [])

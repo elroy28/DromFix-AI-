@@ -15,7 +15,7 @@ SESSION = Session("synthetic-user-a")
 
 
 class LoopModel:
-    """Deliberately repeats a read-only call to prove the budget stops a loop."""
+    """Deliberately repeats a successful read-only call to prove loop detection."""
     name = "deliberately-looping-mock (not an LLM)"
 
     async def decide(self, context):
@@ -37,9 +37,10 @@ async def run_scenarios(output_dir=None):
     destination.mkdir(parents=True, exist_ok=True)
     scenarios = {}
 
-    async def standard(name, description="יש נזילה מהברז", location=LOCATION, faults=None, model=None):
+    async def standard(name, description="יש נזילה מהברז", location=LOCATION, faults=None, model=None,
+                       max_tool_steps=8):
         runner = ToolRunner(faults=faults, backoff=0)
-        agent = GraphAgent(model=model, runner=runner)
+        agent = GraphAgent(model=model, runner=runner, max_tool_steps=max_tool_steps)
         try:
             await agent.start(SESSION, name, description, location)
             await complete_approval(agent, name)
@@ -54,7 +55,8 @@ async def run_scenarios(output_dir=None):
                    location={"building": 1, "apartment": 101, "room": 1})
     await standard("transient_failure", faults={"searchReports": ["transient"]})
     await standard("controlled_failure", faults={"searchReports": ["transient", "transient"]})
-    await standard("budget_exhausted", model=LoopModel())
+    await standard("budget_exhausted", faults={"searchReports": ["transient"]}, max_tool_steps=2)
+    await standard("loop_detected", model=LoopModel())
 
     runner, saver = ToolRunner(backoff=0), InMemorySaver()
     agent = GraphAgent(runner=runner, checkpointer=saver)
@@ -93,7 +95,7 @@ async def run_scenarios(output_dir=None):
     diagram_runner = ToolRunner()
     try:
         diagram = GraphAgent(runner=diagram_runner).graph.get_graph().draw_mermaid()
-        (destination.parent.parent / "graph.mmd").write_text(diagram + "\n", encoding="utf-8")
+        (destination.parent.parent / "graph.mmd").write_text(diagram.rstrip() + "\n", encoding="utf-8")
     finally:
         diagram_runner.store.close()
     return scenarios
