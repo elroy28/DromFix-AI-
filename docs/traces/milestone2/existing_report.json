@@ -1,0 +1,636 @@
+{
+  "synthetic": true,
+  "scripted_human_responses": true,
+  "runs": [
+    {
+      "thread_id": "existing_report",
+      "model": "deterministic-mock (not an LLM)",
+      "updates": [
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 0,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 1,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 1,
+                      "apartment": 101,
+                      "room": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 1,
+                      "apartment": 101,
+                      "room": 1
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 1,
+                        "apartment": 101,
+                        "room": 1
+                      }
+                    }
+                  },
+                  "latency_ms": 0.137
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 1,
+                    "apartment": 101,
+                    "room": 1
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 1,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 2,
+                "action": {
+                  "kind": "tool",
+                  "name": "searchReports",
+                  "args": {
+                    "description": "המזגן לא מקרר",
+                    "location": {
+                      "building": 1,
+                      "apartment": 101,
+                      "room": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "המזגן לא מקרר",
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"המזגן לא מקרר\", \"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "searchReports",
+                "execution": {
+                  "tool": "searchReports",
+                  "args": {
+                    "description": "המזגן לא מקרר",
+                    "location": {
+                      "building": 1,
+                      "apartment": 101,
+                      "room": 1
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "reports": [
+                        {
+                          "category": "air_conditioning",
+                          "description": "מזגן לא מקרר — דיווח סינתטי",
+                          "location": {
+                            "apartment": 101,
+                            "building": 1,
+                            "room": 1
+                          },
+                          "severity": "normal",
+                          "status": "open",
+                          "id": 1
+                        }
+                      ]
+                    }
+                  },
+                  "latency_ms": 0.323
+                }
+              }
+            ],
+            "observations": {
+              "searchReports": {
+                "status": "ok",
+                "data": {
+                  "reports": [
+                    {
+                      "category": "air_conditioning",
+                      "description": "מזגן לא מקרר — דיווח סינתטי",
+                      "location": {
+                        "apartment": 101,
+                        "building": 1,
+                        "room": 1
+                      },
+                      "severity": "normal",
+                      "status": "open",
+                      "id": 1
+                    }
+                  ]
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"ok\", \"data\": {\"reports\": [{\"category\": \"air_conditioning\", \"description\": \"מזגן לא מקרר — דיווח סינתטי\", \"location\": {\"apartment\": 101, \"building\": 1, \"room\": 1}, \"severity\": \"normal\", \"status\": \"open\", \"id\": 1}]}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 2,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 3,
+                "action": {
+                  "kind": "final",
+                  "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות."
+                }
+              }
+            ],
+            "step": 3,
+            "action": {
+              "kind": "final",
+              "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות."
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"final\", \"text\": \"כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.\"}"
+              }
+            ]
+          }
+        },
+        {
+          "finish": {
+            "events": [
+              {
+                "node": "finish",
+                "result": {
+                  "kind": "final",
+                  "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.",
+                  "verified_report": null,
+                  "steps": 3
+                }
+              }
+            ],
+            "status": "final",
+            "result": {
+              "kind": "final",
+              "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.",
+              "verified_report": null,
+              "steps": 3
+            }
+          }
+        }
+      ],
+      "state": {
+        "thread_id": "existing_report",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "המזגן לא מקרר",
+          "location": {
+            "building": 1,
+            "apartment": 101,
+            "room": 1
+          }
+        },
+        "observations": {
+          "validateLocation": {
+            "status": "ok",
+            "data": {
+              "valid": true,
+              "location": {
+                "building": 1,
+                "apartment": 101,
+                "room": 1
+              }
+            }
+          },
+          "searchReports": {
+            "status": "ok",
+            "data": {
+              "reports": [
+                {
+                  "category": "air_conditioning",
+                  "description": "מזגן לא מקרר — דיווח סינתטי",
+                  "location": {
+                    "apartment": 101,
+                    "building": 1,
+                    "room": 1
+                  },
+                  "severity": "normal",
+                  "status": "open",
+                  "id": 1
+                }
+              ]
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"description\": \"המזגן לא מקרר\", \"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"המזגן לא מקרר\", \"location\": {\"building\": 1, \"apartment\": 101, \"room\": 1}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"ok\", \"data\": {\"reports\": [{\"category\": \"air_conditioning\", \"description\": \"מזגן לא מקרר — דיווח סינתטי\", \"location\": {\"apartment\": 101, \"building\": 1, \"room\": 1}, \"severity\": \"normal\", \"status\": \"open\", \"id\": 1}]}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"final\", \"text\": \"כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.\"}"
+          }
+        ],
+        "events": [
+          {
+            "node": "budget",
+            "step": 0,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 1,
+                    "apartment": 101,
+                    "room": 1
+                  }
+                }
+              },
+              "latency_ms": 0.137
+            }
+          },
+          {
+            "node": "budget",
+            "step": 1,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "המזגן לא מקרר",
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "searchReports",
+            "execution": {
+              "tool": "searchReports",
+              "args": {
+                "description": "המזגן לא מקרר",
+                "location": {
+                  "building": 1,
+                  "apartment": 101,
+                  "room": 1
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "reports": [
+                    {
+                      "category": "air_conditioning",
+                      "description": "מזגן לא מקרר — דיווח סינתטי",
+                      "location": {
+                        "apartment": 101,
+                        "building": 1,
+                        "room": 1
+                      },
+                      "severity": "normal",
+                      "status": "open",
+                      "id": 1
+                    }
+                  ]
+                }
+              },
+              "latency_ms": 0.323
+            }
+          },
+          {
+            "node": "budget",
+            "step": 2,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 3,
+            "action": {
+              "kind": "final",
+              "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות."
+            }
+          },
+          {
+            "node": "finish",
+            "result": {
+              "kind": "final",
+              "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.",
+              "verified_report": null,
+              "steps": 3
+            }
+          }
+        ],
+        "step": 3,
+        "max_steps": 8,
+        "approved_digest": null,
+        "request_token": "0c637d51d2bf4053b13c2a0dbb20cc26",
+        "status": "final",
+        "action": {
+          "kind": "final",
+          "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות."
+        },
+        "result": {
+          "kind": "final",
+          "text": "כבר קיימת קריאה סינתטית מספר 1; לא נוצרה כפילות.",
+          "verified_report": null,
+          "steps": 3
+        }
+      },
+      "next": [],
+      "interrupts": []
+    }
+  ],
+  "reports": [
+    {
+      "category": "air_conditioning",
+      "description": "מזגן לא מקרר — דיווח סינתטי",
+      "location": {
+        "apartment": 101,
+        "building": 1,
+        "room": 1
+      },
+      "severity": "normal",
+      "status": "open",
+      "id": 1
+    }
+  ],
+  "tool_audit": [
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 1,
+          "apartment": 101,
+          "room": 1
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 1,
+            "apartment": 101,
+            "room": 1
+          }
+        }
+      },
+      "latency_ms": 0.137
+    },
+    {
+      "tool": "searchReports",
+      "args": {
+        "description": "המזגן לא מקרר",
+        "location": {
+          "building": 1,
+          "apartment": 101,
+          "room": 1
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "reports": [
+            {
+              "category": "air_conditioning",
+              "description": "מזגן לא מקרר — דיווח סינתטי",
+              "location": {
+                "apartment": 101,
+                "building": 1,
+                "room": 1
+              },
+              "severity": "normal",
+              "status": "open",
+              "id": 1
+            }
+          ]
+        }
+      },
+      "latency_ms": 0.323
+    }
+  ]
+}

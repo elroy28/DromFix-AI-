@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	budget(budget)
+	model(model)
+	tools(tools)
+	clarification(clarification)
+	approval(approval)
+	finish(finish)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> budget;
+	approval -.-> budget;
+	approval -.-> finish;
+	budget -.-> finish;
+	budget -.-> model;
+	clarification --> budget;
+	model -.-> approval;
+	model -.-> clarification;
+	model -.-> finish;
+	model -.-> tools;
+	tools -.-> budget;
+	tools -.-> finish;
+	finish --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

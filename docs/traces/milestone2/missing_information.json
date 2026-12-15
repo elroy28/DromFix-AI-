@@ -1,0 +1,1664 @@
+{
+  "synthetic": true,
+  "scripted_human_responses": true,
+  "recompiled_with_same_checkpointer": true,
+  "runs": [
+    {
+      "thread_id": "missing_information",
+      "model": "deterministic-mock (not an LLM)",
+      "updates": [
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 0,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 1,
+                "action": {
+                  "kind": "clarify",
+                  "text": "מה הבניין, הדירה והחדר?"
+                }
+              }
+            ],
+            "step": 1,
+            "action": {
+              "kind": "clarify",
+              "text": "מה הבניין, הדירה והחדר?"
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"clarify\", \"text\": \"מה הבניין, הדירה והחדר?\"}"
+              }
+            ]
+          }
+        },
+        {
+          "__interrupt__": [
+            {
+              "id": "e35b670c5737cc01e4fc0c0b82a3115c",
+              "value": {
+                "kind": "clarification",
+                "question": "מה הבניין, הדירה והחדר?",
+                "draft": {
+                  "description": "יש נזילה מהברז"
+                },
+                "allowed_fields": [
+                  "description",
+                  "location"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "state": {
+        "thread_id": "missing_information",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "יש נזילה מהברז"
+        },
+        "observations": {},
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"description\": \"יש נזילה מהברז\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"clarify\", \"text\": \"מה הבניין, הדירה והחדר?\"}"
+          }
+        ],
+        "events": [
+          {
+            "node": "budget",
+            "step": 0,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 1,
+            "action": {
+              "kind": "clarify",
+              "text": "מה הבניין, הדירה והחדר?"
+            }
+          }
+        ],
+        "step": 1,
+        "max_steps": 8,
+        "approved_digest": null,
+        "request_token": "b2d89a725f6a49b8aa5b7b2783a76020",
+        "status": "running",
+        "action": {
+          "kind": "clarify",
+          "text": "מה הבניין, הדירה והחדר?"
+        },
+        "result": {}
+      },
+      "next": [
+        "clarification"
+      ],
+      "interrupts": [
+        {
+          "id": "e35b670c5737cc01e4fc0c0b82a3115c",
+          "value": {
+            "kind": "clarification",
+            "question": "מה הבניין, הדירה והחדר?",
+            "draft": {
+              "description": "יש נזילה מהברז"
+            },
+            "allowed_fields": [
+              "description",
+              "location"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "missing_information",
+      "model": "deterministic-mock (not an LLM)",
+      "updates": [
+        {
+          "clarification": {
+            "events": [
+              {
+                "node": "clarification",
+                "accepted": true,
+                "fields": [
+                  "location"
+                ]
+              }
+            ],
+            "draft": {
+              "description": "יש נזילה מהברז",
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            },
+            "observations": null,
+            "approved_digest": null,
+            "request_token": "f295d19abf5c4ad192632b1939b19d91",
+            "messages": [
+              {
+                "role": "user",
+                "content": "{\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 1,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 2,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.141
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 2,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 3,
+                "action": {
+                  "kind": "tool",
+                  "name": "searchReports",
+                  "args": {
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 3,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "searchReports",
+                "execution": {
+                  "tool": "searchReports",
+                  "args": {
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "reports": []
+                    }
+                  },
+                  "latency_ms": 0.72
+                }
+              }
+            ],
+            "observations": {
+              "searchReports": {
+                "status": "ok",
+                "data": {
+                  "reports": []
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"ok\", \"data\": {\"reports\": []}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 3,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 4,
+                "action": {
+                  "kind": "tool",
+                  "name": "classifyIssue",
+                  "args": {
+                    "description": "יש נזילה מהברז"
+                  }
+                }
+              }
+            ],
+            "step": 4,
+            "action": {
+              "kind": "tool",
+              "name": "classifyIssue",
+              "args": {
+                "description": "יש נזילה מהברז"
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"classifyIssue\", \"args\": {\"description\": \"יש נזילה מהברז\"}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "classifyIssue",
+                "execution": {
+                  "tool": "classifyIssue",
+                  "args": {
+                    "description": "יש נזילה מהברז"
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "category": "water",
+                      "severity": "urgent"
+                    }
+                  },
+                  "latency_ms": 0.119
+                }
+              }
+            ],
+            "observations": {
+              "classifyIssue": {
+                "status": "ok",
+                "data": {
+                  "category": "water",
+                  "severity": "urgent"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"classifyIssue\", \"result\": {\"status\": \"ok\", \"data\": {\"category\": \"water\", \"severity\": \"urgent\"}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 4,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 5,
+                "action": {
+                  "kind": "confirmation",
+                  "text": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?"
+                }
+              }
+            ],
+            "step": 5,
+            "action": {
+              "kind": "confirmation",
+              "text": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?"
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"confirmation\", \"text\": \"האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?\"}"
+              }
+            ]
+          }
+        },
+        {
+          "__interrupt__": [
+            {
+              "id": "5bc7aed0571cea8b87b5155aa6ed961a",
+              "value": {
+                "kind": "approval",
+                "question": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?",
+                "draft": {
+                  "description": "יש נזילה מהברז",
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                },
+                "classification": {
+                  "category": "water",
+                  "severity": "urgent"
+                },
+                "instruction": "Return exactly {approved: true} or {approved: false}."
+              }
+            }
+          ]
+        }
+      ],
+      "state": {
+        "thread_id": "missing_information",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "יש נזילה מהברז",
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        },
+        "observations": {
+          "validateLocation": {
+            "status": "ok",
+            "data": {
+              "valid": true,
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            }
+          },
+          "searchReports": {
+            "status": "ok",
+            "data": {
+              "reports": []
+            }
+          },
+          "classifyIssue": {
+            "status": "ok",
+            "data": {
+              "category": "water",
+              "severity": "urgent"
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"description\": \"יש נזילה מהברז\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"clarify\", \"text\": \"מה הבניין, הדירה והחדר?\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"ok\", \"data\": {\"reports\": []}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"classifyIssue\", \"args\": {\"description\": \"יש נזילה מהברז\"}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"classifyIssue\", \"result\": {\"status\": \"ok\", \"data\": {\"category\": \"water\", \"severity\": \"urgent\"}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"confirmation\", \"text\": \"האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?\"}"
+          }
+        ],
+        "events": [
+          {
+            "node": "budget",
+            "step": 0,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 1,
+            "action": {
+              "kind": "clarify",
+              "text": "מה הבניין, הדירה והחדר?"
+            }
+          },
+          {
+            "node": "clarification",
+            "accepted": true,
+            "fields": [
+              "location"
+            ]
+          },
+          {
+            "node": "budget",
+            "step": 1,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.141
+            }
+          },
+          {
+            "node": "budget",
+            "step": 2,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 3,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "searchReports",
+            "execution": {
+              "tool": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "reports": []
+                }
+              },
+              "latency_ms": 0.72
+            }
+          },
+          {
+            "node": "budget",
+            "step": 3,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 4,
+            "action": {
+              "kind": "tool",
+              "name": "classifyIssue",
+              "args": {
+                "description": "יש נזילה מהברז"
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "classifyIssue",
+            "execution": {
+              "tool": "classifyIssue",
+              "args": {
+                "description": "יש נזילה מהברז"
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "category": "water",
+                  "severity": "urgent"
+                }
+              },
+              "latency_ms": 0.119
+            }
+          },
+          {
+            "node": "budget",
+            "step": 4,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 5,
+            "action": {
+              "kind": "confirmation",
+              "text": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?"
+            }
+          }
+        ],
+        "step": 5,
+        "max_steps": 8,
+        "approved_digest": null,
+        "request_token": "f295d19abf5c4ad192632b1939b19d91",
+        "status": "running",
+        "action": {
+          "kind": "confirmation",
+          "text": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?"
+        },
+        "result": {}
+      },
+      "next": [
+        "approval"
+      ],
+      "interrupts": [
+        {
+          "id": "5bc7aed0571cea8b87b5155aa6ed961a",
+          "value": {
+            "kind": "approval",
+            "question": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?",
+            "draft": {
+              "description": "יש נזילה מהברז",
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            },
+            "classification": {
+              "category": "water",
+              "severity": "urgent"
+            },
+            "instruction": "Return exactly {approved: true} or {approved: false}."
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "missing_information",
+      "model": "deterministic-mock (not an LLM)",
+      "updates": [
+        {
+          "approval": {
+            "events": [
+              {
+                "node": "approval",
+                "approved": true
+              }
+            ],
+            "approved_digest": "af76f5131a2088f916e65d7eb938cfbe5b3334190eeac8f8e4096587a6ffbf58",
+            "status": "running",
+            "messages": [
+              {
+                "role": "user",
+                "content": "{\"approved\": true}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 5,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 6,
+                "action": {
+                  "kind": "tool",
+                  "name": "createReport",
+                  "args": {
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    },
+                    "category": "water",
+                    "severity": "urgent"
+                  }
+                }
+              }
+            ],
+            "step": 6,
+            "action": {
+              "kind": "tool",
+              "name": "createReport",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                },
+                "category": "water",
+                "severity": "urgent"
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"createReport\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}, \"category\": \"water\", \"severity\": \"urgent\"}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "createReport",
+                "execution": {
+                  "tool": "createReport",
+                  "args": {
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    },
+                    "category": "water",
+                    "severity": "urgent"
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "report": {
+                        "category": "water",
+                        "description": "יש נזילה מהברז",
+                        "location": {
+                          "apartment": 102,
+                          "building": 2,
+                          "room": 2
+                        },
+                        "severity": "urgent",
+                        "status": "open",
+                        "id": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 1.28
+                }
+              }
+            ],
+            "observations": {
+              "createReport": {
+                "status": "ok",
+                "data": {
+                  "report": {
+                    "category": "water",
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "apartment": 102,
+                      "building": 2,
+                      "room": 2
+                    },
+                    "severity": "urgent",
+                    "status": "open",
+                    "id": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"createReport\", \"result\": {\"status\": \"ok\", \"data\": {\"report\": {\"category\": \"water\", \"description\": \"יש נזילה מהברז\", \"location\": {\"apartment\": 102, \"building\": 2, \"room\": 2}, \"severity\": \"urgent\", \"status\": \"open\", \"id\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 6,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 7,
+                "action": {
+                  "kind": "final",
+                  "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open."
+                }
+              }
+            ],
+            "step": 7,
+            "action": {
+              "kind": "final",
+              "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open."
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"final\", \"text\": \"נפתחה קריאה סינתטית מספר 2, בסטטוס open.\"}"
+              }
+            ]
+          }
+        },
+        {
+          "finish": {
+            "events": [
+              {
+                "node": "finish",
+                "result": {
+                  "kind": "final",
+                  "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open.",
+                  "verified_report": {
+                    "category": "water",
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "apartment": 102,
+                      "building": 2,
+                      "room": 2
+                    },
+                    "severity": "urgent",
+                    "status": "open",
+                    "id": 2
+                  },
+                  "steps": 7
+                }
+              }
+            ],
+            "status": "final",
+            "result": {
+              "kind": "final",
+              "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open.",
+              "verified_report": {
+                "category": "water",
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "apartment": 102,
+                  "building": 2,
+                  "room": 2
+                },
+                "severity": "urgent",
+                "status": "open",
+                "id": 2
+              },
+              "steps": 7
+            }
+          }
+        }
+      ],
+      "state": {
+        "thread_id": "missing_information",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "יש נזילה מהברז",
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        },
+        "observations": {
+          "validateLocation": {
+            "status": "ok",
+            "data": {
+              "valid": true,
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            }
+          },
+          "searchReports": {
+            "status": "ok",
+            "data": {
+              "reports": []
+            }
+          },
+          "classifyIssue": {
+            "status": "ok",
+            "data": {
+              "category": "water",
+              "severity": "urgent"
+            }
+          },
+          "createReport": {
+            "status": "ok",
+            "data": {
+              "report": {
+                "category": "water",
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "apartment": 102,
+                  "building": 2,
+                  "room": 2
+                },
+                "severity": "urgent",
+                "status": "open",
+                "id": 2
+              }
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"description\": \"יש נזילה מהברז\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"clarify\", \"text\": \"מה הבניין, הדירה והחדר?\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"ok\", \"data\": {\"reports\": []}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"classifyIssue\", \"args\": {\"description\": \"יש נזילה מהברז\"}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"classifyIssue\", \"result\": {\"status\": \"ok\", \"data\": {\"category\": \"water\", \"severity\": \"urgent\"}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"confirmation\", \"text\": \"האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?\"}"
+          },
+          {
+            "role": "user",
+            "content": "{\"approved\": true}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"createReport\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}, \"category\": \"water\", \"severity\": \"urgent\"}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"createReport\", \"result\": {\"status\": \"ok\", \"data\": {\"report\": {\"category\": \"water\", \"description\": \"יש נזילה מהברז\", \"location\": {\"apartment\": 102, \"building\": 2, \"room\": 2}, \"severity\": \"urgent\", \"status\": \"open\", \"id\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"final\", \"text\": \"נפתחה קריאה סינתטית מספר 2, בסטטוס open.\"}"
+          }
+        ],
+        "events": [
+          {
+            "node": "budget",
+            "step": 0,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 1,
+            "action": {
+              "kind": "clarify",
+              "text": "מה הבניין, הדירה והחדר?"
+            }
+          },
+          {
+            "node": "clarification",
+            "accepted": true,
+            "fields": [
+              "location"
+            ]
+          },
+          {
+            "node": "budget",
+            "step": 1,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.141
+            }
+          },
+          {
+            "node": "budget",
+            "step": 2,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 3,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "searchReports",
+            "execution": {
+              "tool": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "reports": []
+                }
+              },
+              "latency_ms": 0.72
+            }
+          },
+          {
+            "node": "budget",
+            "step": 3,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 4,
+            "action": {
+              "kind": "tool",
+              "name": "classifyIssue",
+              "args": {
+                "description": "יש נזילה מהברז"
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "classifyIssue",
+            "execution": {
+              "tool": "classifyIssue",
+              "args": {
+                "description": "יש נזילה מהברז"
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "category": "water",
+                  "severity": "urgent"
+                }
+              },
+              "latency_ms": 0.119
+            }
+          },
+          {
+            "node": "budget",
+            "step": 4,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 5,
+            "action": {
+              "kind": "confirmation",
+              "text": "האם לאשר פתיחת קריאה עבור הפרטים שהוצגו?"
+            }
+          },
+          {
+            "node": "approval",
+            "approved": true
+          },
+          {
+            "node": "budget",
+            "step": 5,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 6,
+            "action": {
+              "kind": "tool",
+              "name": "createReport",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                },
+                "category": "water",
+                "severity": "urgent"
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "createReport",
+            "execution": {
+              "tool": "createReport",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                },
+                "category": "water",
+                "severity": "urgent"
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "report": {
+                    "category": "water",
+                    "description": "יש נזילה מהברז",
+                    "location": {
+                      "apartment": 102,
+                      "building": 2,
+                      "room": 2
+                    },
+                    "severity": "urgent",
+                    "status": "open",
+                    "id": 2
+                  }
+                }
+              },
+              "latency_ms": 1.28
+            }
+          },
+          {
+            "node": "budget",
+            "step": 6,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 7,
+            "action": {
+              "kind": "final",
+              "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open."
+            }
+          },
+          {
+            "node": "finish",
+            "result": {
+              "kind": "final",
+              "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open.",
+              "verified_report": {
+                "category": "water",
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "apartment": 102,
+                  "building": 2,
+                  "room": 2
+                },
+                "severity": "urgent",
+                "status": "open",
+                "id": 2
+              },
+              "steps": 7
+            }
+          }
+        ],
+        "step": 7,
+        "max_steps": 8,
+        "approved_digest": "af76f5131a2088f916e65d7eb938cfbe5b3334190eeac8f8e4096587a6ffbf58",
+        "request_token": "f295d19abf5c4ad192632b1939b19d91",
+        "status": "final",
+        "action": {
+          "kind": "final",
+          "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open."
+        },
+        "result": {
+          "kind": "final",
+          "text": "נפתחה קריאה סינתטית מספר 2, בסטטוס open.",
+          "verified_report": {
+            "category": "water",
+            "description": "יש נזילה מהברז",
+            "location": {
+              "apartment": 102,
+              "building": 2,
+              "room": 2
+            },
+            "severity": "urgent",
+            "status": "open",
+            "id": 2
+          },
+          "steps": 7
+        }
+      },
+      "next": [],
+      "interrupts": []
+    }
+  ],
+  "reports": [
+    {
+      "category": "air_conditioning",
+      "description": "מזגן לא מקרר — דיווח סינתטי",
+      "location": {
+        "apartment": 101,
+        "building": 1,
+        "room": 1
+      },
+      "severity": "normal",
+      "status": "open",
+      "id": 1
+    },
+    {
+      "category": "water",
+      "description": "יש נזילה מהברז",
+      "location": {
+        "apartment": 102,
+        "building": 2,
+        "room": 2
+      },
+      "severity": "urgent",
+      "status": "open",
+      "id": 2
+    }
+  ],
+  "tool_audit": [
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.141
+    },
+    {
+      "tool": "searchReports",
+      "args": {
+        "description": "יש נזילה מהברז",
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "reports": []
+        }
+      },
+      "latency_ms": 0.72
+    },
+    {
+      "tool": "classifyIssue",
+      "args": {
+        "description": "יש נזילה מהברז"
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "category": "water",
+          "severity": "urgent"
+        }
+      },
+      "latency_ms": 0.119
+    },
+    {
+      "tool": "createReport",
+      "args": {
+        "description": "יש נזילה מהברז",
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        },
+        "category": "water",
+        "severity": "urgent"
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "report": {
+            "category": "water",
+            "description": "יש נזילה מהברז",
+            "location": {
+              "apartment": 102,
+              "building": 2,
+              "room": 2
+            },
+            "severity": "urgent",
+            "status": "open",
+            "id": 2
+          }
+        }
+      },
+      "latency_ms": 1.28
+    }
+  ]
+}

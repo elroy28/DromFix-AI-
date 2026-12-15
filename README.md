@@ -66,6 +66,10 @@ flowchart TD
 
 גרסאות ישירות מקובעות: langgraph==1.0.5, typing_extensions==4.15.0, pytest==8.3.5. **גרסת LangGraph שנקבעה בקורס לא נמסרה**; אין טענה שהגרסה שנבחרה זהה למחברת הכיתה. יש להשוות אם המרצה דורש גרסה אחרת.
 
+## אימות בפועל
+
+ב־15.12.2026 הורצה המחברת ב־Colab נקי עם Python 3.13.18 ו־LangGraph 1.0.5. כל **95 הבדיקות עברו** (65 מקוריות ו־30 לגרף), וכל שבע ההדגמות הושלמו. ההרצה בוצעה עם mock; לא ניתנה למחברת גישה למפתח Gemini ולכן לא נטען שמודל אמיתי נבדק באבן זו. פלט pytest, XML ועקבות ההרצה נכללים במאגר.
+
 ## קובצי ההגשה
 
 | רכיב | קובץ |
@@ -75,7 +79,7 @@ flowchart TD
 | בדיקות | tests/ |
 | הדגמות ועקבות | src/graph_demo.py, docs/traces/milestone2/ |
 | תיעוד והשוואה | docs/milestone2.md |
-| דוח התקדמות, טבלת כלים ותרומה | docs/progress_report.md |
+| דוח התקדמות, טבלת כלים ותרומה | [דוח PDF בן עמוד אחד](docs/progress_report.pdf), docs/progress_report.md |
 | נספח AI | docs/ai_usage_milestone2.md |
 | מחברת | notebooks/milestone2.ipynb |
 | פרטי הגשה | docs/SUBMISSION_HE.md |

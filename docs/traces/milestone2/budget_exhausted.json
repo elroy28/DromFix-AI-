@@ -1,0 +1,1797 @@
+{
+  "synthetic": true,
+  "scripted_human_responses": true,
+  "runs": [
+    {
+      "thread_id": "budget_exhausted",
+      "model": "deliberately-looping-mock (not an LLM)",
+      "updates": [
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 0,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 1,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.145
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 1,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 2,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.125
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 2,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 3,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 3,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.127
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 3,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 4,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 4,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.129
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 4,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 5,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 5,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.132
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 5,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 6,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 6,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.125
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 6,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 7,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 7,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.131
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 7,
+                "exhausted": false
+              }
+            ],
+            "status": "running"
+          }
+        },
+        {
+          "model": {
+            "events": [
+              {
+                "node": "model",
+                "step": 8,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "step": 8,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "events": [
+              {
+                "node": "tools",
+                "tool": "validateLocation",
+                "execution": {
+                  "tool": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  },
+                  "decision": "executed",
+                  "attempts": 1,
+                  "events": [
+                    {
+                      "attempt": 1,
+                      "status": "ok"
+                    }
+                  ],
+                  "simulated": true,
+                  "status": "ok",
+                  "result": {
+                    "status": "ok",
+                    "data": {
+                      "valid": true,
+                      "location": {
+                        "building": 2,
+                        "apartment": 102,
+                        "room": 2
+                      }
+                    }
+                  },
+                  "latency_ms": 0.13
+                }
+              }
+            ],
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "tool",
+                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "events": [
+              {
+                "node": "budget",
+                "step": 8,
+                "exhausted": true
+              }
+            ],
+            "status": "budget_exhausted"
+          }
+        },
+        {
+          "finish": {
+            "events": [
+              {
+                "node": "finish",
+                "result": {
+                  "kind": "budget_exhausted",
+                  "text": "תקציב 8 החלטות המודל מוצה; הריצה נעצרה באופן מבוקר.",
+                  "verified_report": null,
+                  "steps": 8
+                }
+              }
+            ],
+            "status": "budget_exhausted",
+            "result": {
+              "kind": "budget_exhausted",
+              "text": "תקציב 8 החלטות המודל מוצה; הריצה נעצרה באופן מבוקר.",
+              "verified_report": null,
+              "steps": 8
+            }
+          }
+        }
+      ],
+      "state": {
+        "thread_id": "budget_exhausted",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "יש נזילה מהברז",
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        },
+        "observations": {
+          "validateLocation": {
+            "status": "ok",
+            "data": {
+              "valid": true,
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "{\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
+          },
+          {
+            "role": "tool",
+            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+          }
+        ],
+        "events": [
+          {
+            "node": "budget",
+            "step": 0,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.145
+            }
+          },
+          {
+            "node": "budget",
+            "step": 1,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.125
+            }
+          },
+          {
+            "node": "budget",
+            "step": 2,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 3,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.127
+            }
+          },
+          {
+            "node": "budget",
+            "step": 3,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 4,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.129
+            }
+          },
+          {
+            "node": "budget",
+            "step": 4,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 5,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.132
+            }
+          },
+          {
+            "node": "budget",
+            "step": 5,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 6,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.125
+            }
+          },
+          {
+            "node": "budget",
+            "step": 6,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 7,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.131
+            }
+          },
+          {
+            "node": "budget",
+            "step": 7,
+            "exhausted": false
+          },
+          {
+            "node": "model",
+            "step": 8,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            }
+          },
+          {
+            "node": "tools",
+            "tool": "validateLocation",
+            "execution": {
+              "tool": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              },
+              "decision": "executed",
+              "attempts": 1,
+              "events": [
+                {
+                  "attempt": 1,
+                  "status": "ok"
+                }
+              ],
+              "simulated": true,
+              "status": "ok",
+              "result": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              },
+              "latency_ms": 0.13
+            }
+          },
+          {
+            "node": "budget",
+            "step": 8,
+            "exhausted": true
+          },
+          {
+            "node": "finish",
+            "result": {
+              "kind": "budget_exhausted",
+              "text": "תקציב 8 החלטות המודל מוצה; הריצה נעצרה באופן מבוקר.",
+              "verified_report": null,
+              "steps": 8
+            }
+          }
+        ],
+        "step": 8,
+        "max_steps": 8,
+        "approved_digest": null,
+        "request_token": "ca0c742df96a4673aa681b938c35966e",
+        "status": "budget_exhausted",
+        "action": {
+          "kind": "tool",
+          "name": "validateLocation",
+          "args": {
+            "location": {
+              "building": 2,
+              "apartment": 102,
+              "room": 2
+            }
+          }
+        },
+        "result": {
+          "kind": "budget_exhausted",
+          "text": "תקציב 8 החלטות המודל מוצה; הריצה נעצרה באופן מבוקר.",
+          "verified_report": null,
+          "steps": 8
+        }
+      },
+      "next": [],
+      "interrupts": []
+    }
+  ],
+  "reports": [
+    {
+      "category": "air_conditioning",
+      "description": "מזגן לא מקרר — דיווח סינתטי",
+      "location": {
+        "apartment": 101,
+        "building": 1,
+        "room": 1
+      },
+      "severity": "normal",
+      "status": "open",
+      "id": 1
+    }
+  ],
+  "tool_audit": [
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.145
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.125
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.127
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.129
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.132
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.125
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.131
+    },
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.13
+    }
+  ]
+}

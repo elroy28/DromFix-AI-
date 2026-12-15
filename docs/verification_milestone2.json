@@ -1,11 +1,32 @@
 {
   "date": "2026-12-15",
-  "baseline_commit": "1dd01c6617cfd70a871ae648a0f4b875f86559d7",
-  "baseline_tests": {"environment": "local Anaconda Python", "passed": 65},
-  "syntax_check": {"command": "python -m compileall -q src tests", "passed": true},
-  "langgraph_version": "1.0.5",
+  "environment": "Google Colab clean Google Compute Engine runtime",
+  "python": "3.13.18",
+  "tested_commit": "8be91e96880fbec7715213fa313fda31d12e692c",
+  "versions": {
+    "langgraph": "1.0.5",
+    "langgraph-checkpoint": "3.0.1",
+    "langchain-core": "1.8.5",
+    "typing_extensions": "4.15.0",
+    "pytest": "8.3.5"
+  },
+  "pytest_returncode": 0,
+  "mock_scenarios_completed": [
+    "success",
+    "existing_report",
+    "transient_failure",
+    "controlled_failure",
+    "budget_exhausted",
+    "missing_information",
+    "separate_threads"
+  ],
+  "live_model": "not run; notebook secret access was not granted",
+  "secret_values_exported": false,
+  "tests_passed": 95,
+  "graph_tests_passed": 30,
+  "baseline_tests_passed": 65,
   "course_version_supplied": false,
-  "graph_tests": {"status": "pending Colab execution"},
-  "colab": {"status": "pending"},
-  "live_model": {"status": "not run for milestone 2 yet"}
+  "secret_scan_history_hits": 0,
+  "evidence_archive_sha256": "36c47183f9b33825b26dd02f133accac0040d9e25ad44f935d2f0efe3418a046",
+  "scope_note": "Executed source and tests at tested_commit; final commit adds evidence, documentation and displays subprocess output explicitly. Source and tests unchanged."
 }
