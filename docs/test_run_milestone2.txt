@@ -1,10 +1,10 @@
-........................................................................ [ 75%]
-.......................                                                  [100%]
+........................................................................ [ 72%]
+............................                                             [100%]
 =============================== warnings summary ===============================
 ../../../usr/local/lib/python3.13/dist-packages/langgraph/checkpoint/base/__init__.py:17
   /usr/local/lib/python3.13/dist-packages/langgraph/checkpoint/base/__init__.py:17: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
     from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-- generated xml file: /content/dormfix-m2-azp6rav9/repo/docs/pytest_milestone2.xml -
-95 passed, 1 warning in 6.35s
+- generated xml file: /content/dormfix-m2-u1w0423s/repo/docs/pytest_milestone2.xml -
+100 passed, 1 warning in 7.54s

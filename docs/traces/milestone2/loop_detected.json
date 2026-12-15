@@ -1,0 +1,324 @@
+{
+  "synthetic": true,
+  "scripted_human_responses": true,
+  "runs": [
+    {
+      "thread_id": "loop_detected",
+      "model": "deliberately-looping-mock (not an LLM)",
+      "updates": [
+        {
+          "budget": {
+            "status": "running",
+            "budget_reason": "",
+            "event_summary": [
+              {
+                "node": "budget",
+                "step": 0,
+                "exhausted": false
+              }
+            ]
+          }
+        },
+        {
+          "model": {
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages_added": 1,
+            "event_summary": [
+              {
+                "node": "model",
+                "step": 1,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "tool_step": 1,
+            "cursor": 1,
+            "done_calls": [
+              "862ef54b05ab06ca5a45e64d4c9be7f3da6ebb7b41bada71b0062016b5040db3"
+            ],
+            "status": "running",
+            "budget_reason": "",
+            "observations": {
+              "validateLocation": {
+                "status": "ok",
+                "data": {
+                  "valid": true,
+                  "location": {
+                    "building": 2,
+                    "apartment": 102,
+                    "room": 2
+                  }
+                }
+              }
+            },
+            "messages_added": 1,
+            "event_summary": [
+              {
+                "node": "tools",
+                "tool": "validateLocation"
+              }
+            ]
+          }
+        },
+        {
+          "budget": {
+            "status": "running",
+            "budget_reason": "",
+            "event_summary": [
+              {
+                "node": "budget",
+                "step": 1,
+                "exhausted": false
+              }
+            ]
+          }
+        },
+        {
+          "model": {
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages_added": 1,
+            "event_summary": [
+              {
+                "node": "model",
+                "step": 2,
+                "action": {
+                  "kind": "tool",
+                  "name": "validateLocation",
+                  "args": {
+                    "location": {
+                      "building": 2,
+                      "apartment": 102,
+                      "room": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tools": {
+            "status": "loop_detected",
+            "event_summary": [
+              {
+                "node": "tools",
+                "rejected": "loop_detected",
+                "tool": "validateLocation"
+              }
+            ]
+          }
+        },
+        {
+          "finish": {
+            "status": "loop_detected",
+            "result": {
+              "kind": "loop_detected",
+              "text": "זוהתה חזרה על קריאת כלי שכבר הצליחה; הריצה נעצרה לפני ביצוע נוסף.",
+              "verified_report": null,
+              "steps": 2,
+              "tool_steps": 1
+            },
+            "event_summary": [
+              {
+                "node": "finish",
+                "result": {
+                  "kind": "loop_detected",
+                  "text": "זוהתה חזרה על קריאת כלי שכבר הצליחה; הריצה נעצרה לפני ביצוע נוסף.",
+                  "verified_report": null,
+                  "steps": 2,
+                  "tool_steps": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "state": {
+        "thread_id": "loop_detected",
+        "user_id": "synthetic-user-a",
+        "draft": {
+          "description": "יש נזילה מהברז",
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        },
+        "observations": {
+          "validateLocation": {
+            "status": "ok",
+            "data": {
+              "valid": true,
+              "location": {
+                "building": 2,
+                "apartment": 102,
+                "room": 2
+              }
+            }
+          }
+        },
+        "done_calls": [
+          "862ef54b05ab06ca5a45e64d4c9be7f3da6ebb7b41bada71b0062016b5040db3"
+        ],
+        "plan": [
+          {
+            "tool": "validateLocation",
+            "inputs": [
+              "draft.location"
+            ],
+            "depends_on": [],
+            "needs_approval": false
+          },
+          {
+            "tool": "searchReports",
+            "inputs": [
+              "draft"
+            ],
+            "depends_on": [
+              "validateLocation"
+            ],
+            "needs_approval": false
+          },
+          {
+            "tool": "classifyIssue",
+            "inputs": [
+              "draft.description"
+            ],
+            "depends_on": [
+              "searchReports"
+            ],
+            "needs_approval": false
+          },
+          {
+            "tool": "createReport",
+            "inputs": [
+              "draft",
+              "observations.classifyIssue.data"
+            ],
+            "depends_on": [
+              "validateLocation",
+              "searchReports",
+              "classifyIssue"
+            ],
+            "needs_approval": true
+          }
+        ],
+        "cursor": 1,
+        "step": 2,
+        "max_steps": 8,
+        "tool_step": 1,
+        "max_tool_steps": 8,
+        "budget_reason": "",
+        "approved_digest": null,
+        "request_token": "18a75c17570b444ebcab334f3b1a713c",
+        "status": "loop_detected",
+        "action": {
+          "kind": "tool",
+          "name": "validateLocation",
+          "args": {
+            "location": {
+              "building": 2,
+              "apartment": 102,
+              "room": 2
+            }
+          }
+        },
+        "result": {
+          "kind": "loop_detected",
+          "text": "זוהתה חזרה על קריאת כלי שכבר הצליחה; הריצה נעצרה לפני ביצוע נוסף.",
+          "verified_report": null,
+          "steps": 2,
+          "tool_steps": 1
+        },
+        "message_count": 4,
+        "event_count": 7
+      },
+      "next": [],
+      "interrupts": []
+    }
+  ],
+  "reports": [
+    {
+      "category": "air_conditioning",
+      "description": "מזגן לא מקרר — דיווח סינתטי",
+      "location": {
+        "apartment": 101,
+        "building": 1,
+        "room": 1
+      },
+      "severity": "normal",
+      "status": "open",
+      "id": 1
+    }
+  ],
+  "tool_audit": [
+    {
+      "tool": "validateLocation",
+      "args": {
+        "location": {
+          "building": 2,
+          "apartment": 102,
+          "room": 2
+        }
+      },
+      "decision": "executed",
+      "attempts": 1,
+      "events": [
+        {
+          "attempt": 1,
+          "status": "ok"
+        }
+      ],
+      "simulated": true,
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "data": {
+          "valid": true,
+          "location": {
+            "building": 2,
+            "apartment": 102,
+            "room": 2
+          }
+        }
+      },
+      "latency_ms": 0.09
+    }
+  ],
+  "format": "compact stream evidence; full traces can be regenerated with src.graph_demo"
+}

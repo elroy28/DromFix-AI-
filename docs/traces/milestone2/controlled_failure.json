@@ -8,19 +8,33 @@
       "updates": [
         {
           "budget": {
-            "events": [
+            "status": "running",
+            "budget_reason": "",
+            "event_summary": [
               {
                 "node": "budget",
                 "step": 0,
                 "exhausted": false
               }
-            ],
-            "status": "running"
+            ]
           }
         },
         {
           "model": {
-            "events": [
+            "step": 1,
+            "action": {
+              "kind": "tool",
+              "name": "validateLocation",
+              "args": {
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages_added": 1,
+            "event_summary": [
               {
                 "node": "model",
                 "step": 1,
@@ -36,67 +50,18 @@
                   }
                 }
               }
-            ],
-            "step": 1,
-            "action": {
-              "kind": "tool",
-              "name": "validateLocation",
-              "args": {
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              }
-            },
-            "messages": [
-              {
-                "role": "assistant",
-                "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
-              }
             ]
           }
         },
         {
           "tools": {
-            "events": [
-              {
-                "node": "tools",
-                "tool": "validateLocation",
-                "execution": {
-                  "tool": "validateLocation",
-                  "args": {
-                    "location": {
-                      "building": 2,
-                      "apartment": 102,
-                      "room": 2
-                    }
-                  },
-                  "decision": "executed",
-                  "attempts": 1,
-                  "events": [
-                    {
-                      "attempt": 1,
-                      "status": "ok"
-                    }
-                  ],
-                  "simulated": true,
-                  "status": "ok",
-                  "result": {
-                    "status": "ok",
-                    "data": {
-                      "valid": true,
-                      "location": {
-                        "building": 2,
-                        "apartment": 102,
-                        "room": 2
-                      }
-                    }
-                  },
-                  "latency_ms": 0.13
-                }
-              }
+            "tool_step": 1,
+            "cursor": 1,
+            "done_calls": [
+              "862ef54b05ab06ca5a45e64d4c9be7f3da6ebb7b41bada71b0062016b5040db3"
             ],
+            "status": "running",
+            "budget_reason": "",
             "observations": {
               "validateLocation": {
                 "status": "ok",
@@ -110,29 +75,45 @@
                 }
               }
             },
-            "messages": [
+            "messages_added": 1,
+            "event_summary": [
               {
-                "role": "tool",
-                "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
+                "node": "tools",
+                "tool": "validateLocation"
               }
             ]
           }
         },
         {
           "budget": {
-            "events": [
+            "status": "running",
+            "budget_reason": "",
+            "event_summary": [
               {
                 "node": "budget",
                 "step": 1,
                 "exhausted": false
               }
-            ],
-            "status": "running"
+            ]
           }
         },
         {
           "model": {
-            "events": [
+            "step": 2,
+            "action": {
+              "kind": "tool",
+              "name": "searchReports",
+              "args": {
+                "description": "יש נזילה מהברז",
+                "location": {
+                  "building": 2,
+                  "apartment": 102,
+                  "room": 2
+                }
+              }
+            },
+            "messages_added": 1,
+            "event_summary": [
               {
                 "node": "model",
                 "step": 2,
@@ -149,72 +130,16 @@
                   }
                 }
               }
-            ],
-            "step": 2,
-            "action": {
-              "kind": "tool",
-              "name": "searchReports",
-              "args": {
-                "description": "יש נזילה מהברז",
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              }
-            },
-            "messages": [
-              {
-                "role": "assistant",
-                "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
-              }
             ]
           }
         },
         {
           "tools": {
-            "events": [
-              {
-                "node": "tools",
-                "tool": "searchReports",
-                "execution": {
-                  "tool": "searchReports",
-                  "args": {
-                    "description": "יש נזילה מהברז",
-                    "location": {
-                      "building": 2,
-                      "apartment": 102,
-                      "room": 2
-                    }
-                  },
-                  "decision": "executed",
-                  "attempts": 2,
-                  "events": [
-                    {
-                      "attempt": 1,
-                      "status": "transient_error",
-                      "cause": "service_unavailable"
-                    },
-                    {
-                      "attempt": 2,
-                      "status": "transient_error",
-                      "cause": "service_unavailable"
-                    }
-                  ],
-                  "simulated": true,
-                  "status": "error",
-                  "result": {
-                    "status": "error",
-                    "error": {
-                      "type": "service_unavailable",
-                      "message": "temporary failure; retry budget exhausted",
-                      "retryable": true
-                    }
-                  },
-                  "latency_ms": 2.202
-                }
-              }
-            ],
+            "tool_step": 3,
+            "cursor": 1,
+            "done_calls": [],
+            "status": "running",
+            "budget_reason": "",
             "observations": {
               "searchReports": {
                 "status": "error",
@@ -225,29 +150,37 @@
                 }
               }
             },
-            "messages": [
+            "messages_added": 1,
+            "event_summary": [
               {
-                "role": "tool",
-                "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"error\", \"error\": {\"type\": \"service_unavailable\", \"message\": \"temporary failure; retry budget exhausted\", \"retryable\": true}}}"
+                "node": "tools",
+                "tool": "searchReports"
               }
             ]
           }
         },
         {
           "budget": {
-            "events": [
+            "status": "running",
+            "budget_reason": "",
+            "event_summary": [
               {
                 "node": "budget",
                 "step": 2,
                 "exhausted": false
               }
-            ],
-            "status": "running"
+            ]
           }
         },
         {
           "model": {
-            "events": [
+            "step": 3,
+            "action": {
+              "kind": "final",
+              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה."
+            },
+            "messages_added": 1,
+            "event_summary": [
               {
                 "node": "model",
                 "step": 3,
@@ -256,40 +189,31 @@
                   "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה."
                 }
               }
-            ],
-            "step": 3,
-            "action": {
-              "kind": "final",
-              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה."
-            },
-            "messages": [
-              {
-                "role": "assistant",
-                "content": "{\"kind\": \"final\", \"text\": \"לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.\"}"
-              }
             ]
           }
         },
         {
           "finish": {
-            "events": [
+            "status": "final",
+            "result": {
+              "kind": "final",
+              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.",
+              "verified_report": null,
+              "steps": 3,
+              "tool_steps": 3
+            },
+            "event_summary": [
               {
                 "node": "finish",
                 "result": {
                   "kind": "final",
                   "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.",
                   "verified_report": null,
-                  "steps": 3
+                  "steps": 3,
+                  "tool_steps": 3
                 }
               }
-            ],
-            "status": "final",
-            "result": {
-              "kind": "final",
-              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.",
-              "verified_report": null,
-              "steps": 3
-            }
+            ]
           }
         }
       ],
@@ -325,177 +249,60 @@
             }
           }
         },
-        "messages": [
-          {
-            "role": "user",
-            "content": "{\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}"
-          },
-          {
-            "role": "assistant",
-            "content": "{\"kind\": \"tool\", \"name\": \"validateLocation\", \"args\": {\"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
-          },
-          {
-            "role": "tool",
-            "content": "{\"name\": \"validateLocation\", \"result\": {\"status\": \"ok\", \"data\": {\"valid\": true, \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}}"
-          },
-          {
-            "role": "assistant",
-            "content": "{\"kind\": \"tool\", \"name\": \"searchReports\", \"args\": {\"description\": \"יש נזילה מהברז\", \"location\": {\"building\": 2, \"apartment\": 102, \"room\": 2}}}"
-          },
-          {
-            "role": "tool",
-            "content": "{\"name\": \"searchReports\", \"result\": {\"status\": \"error\", \"error\": {\"type\": \"service_unavailable\", \"message\": \"temporary failure; retry budget exhausted\", \"retryable\": true}}}"
-          },
-          {
-            "role": "assistant",
-            "content": "{\"kind\": \"final\", \"text\": \"לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.\"}"
-          }
+        "done_calls": [
+          "862ef54b05ab06ca5a45e64d4c9be7f3da6ebb7b41bada71b0062016b5040db3"
         ],
-        "events": [
+        "plan": [
           {
-            "node": "budget",
-            "step": 0,
-            "exhausted": false
-          },
-          {
-            "node": "model",
-            "step": 1,
-            "action": {
-              "kind": "tool",
-              "name": "validateLocation",
-              "args": {
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              }
-            }
-          },
-          {
-            "node": "tools",
             "tool": "validateLocation",
-            "execution": {
-              "tool": "validateLocation",
-              "args": {
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              },
-              "decision": "executed",
-              "attempts": 1,
-              "events": [
-                {
-                  "attempt": 1,
-                  "status": "ok"
-                }
-              ],
-              "simulated": true,
-              "status": "ok",
-              "result": {
-                "status": "ok",
-                "data": {
-                  "valid": true,
-                  "location": {
-                    "building": 2,
-                    "apartment": 102,
-                    "room": 2
-                  }
-                }
-              },
-              "latency_ms": 0.13
-            }
+            "inputs": [
+              "draft.location"
+            ],
+            "depends_on": [],
+            "needs_approval": false
           },
           {
-            "node": "budget",
-            "step": 1,
-            "exhausted": false
-          },
-          {
-            "node": "model",
-            "step": 2,
-            "action": {
-              "kind": "tool",
-              "name": "searchReports",
-              "args": {
-                "description": "יש נזילה מהברז",
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              }
-            }
-          },
-          {
-            "node": "tools",
             "tool": "searchReports",
-            "execution": {
-              "tool": "searchReports",
-              "args": {
-                "description": "יש נזילה מהברז",
-                "location": {
-                  "building": 2,
-                  "apartment": 102,
-                  "room": 2
-                }
-              },
-              "decision": "executed",
-              "attempts": 2,
-              "events": [
-                {
-                  "attempt": 1,
-                  "status": "transient_error",
-                  "cause": "service_unavailable"
-                },
-                {
-                  "attempt": 2,
-                  "status": "transient_error",
-                  "cause": "service_unavailable"
-                }
-              ],
-              "simulated": true,
-              "status": "error",
-              "result": {
-                "status": "error",
-                "error": {
-                  "type": "service_unavailable",
-                  "message": "temporary failure; retry budget exhausted",
-                  "retryable": true
-                }
-              },
-              "latency_ms": 2.202
-            }
+            "inputs": [
+              "draft"
+            ],
+            "depends_on": [
+              "validateLocation"
+            ],
+            "needs_approval": false
           },
           {
-            "node": "budget",
-            "step": 2,
-            "exhausted": false
+            "tool": "classifyIssue",
+            "inputs": [
+              "draft.description"
+            ],
+            "depends_on": [
+              "searchReports"
+            ],
+            "needs_approval": false
           },
           {
-            "node": "model",
-            "step": 3,
-            "action": {
-              "kind": "final",
-              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה."
-            }
-          },
-          {
-            "node": "finish",
-            "result": {
-              "kind": "final",
-              "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.",
-              "verified_report": null,
-              "steps": 3
-            }
+            "tool": "createReport",
+            "inputs": [
+              "draft",
+              "observations.classifyIssue.data"
+            ],
+            "depends_on": [
+              "validateLocation",
+              "searchReports",
+              "classifyIssue"
+            ],
+            "needs_approval": true
           }
         ],
+        "cursor": 1,
         "step": 3,
         "max_steps": 8,
+        "tool_step": 3,
+        "max_tool_steps": 8,
+        "budget_reason": "",
         "approved_digest": null,
-        "request_token": "a8d317050acd431484b8c8a5264a0578",
+        "request_token": "d8658bcb10864657ab07e4b00c115b12",
         "status": "final",
         "action": {
           "kind": "final",
@@ -505,8 +312,11 @@
           "kind": "final",
           "text": "לא ניתן להשלים את הפעולה; אין אישור שנפתחה קריאה.",
           "verified_report": null,
-          "steps": 3
-        }
+          "steps": 3,
+          "tool_steps": 3
+        },
+        "message_count": 6,
+        "event_count": 9
       },
       "next": [],
       "interrupts": []
@@ -557,7 +367,7 @@
           }
         }
       },
-      "latency_ms": 0.13
+      "latency_ms": 0.093
     },
     {
       "tool": "searchReports",
@@ -593,7 +403,8 @@
           "retryable": true
         }
       },
-      "latency_ms": 2.202
+      "latency_ms": 0.11
     }
-  ]
+  ],
+  "format": "compact stream evidence; full traces can be regenerated with src.graph_demo"
 }
