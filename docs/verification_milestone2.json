@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "baseline_commit": "1dd01c6617cfd70a871ae648a0f4b875f86559d7",
+  "baseline_tests": {"environment": "local Anaconda Python", "passed": 65},
+  "syntax_check": {"command": "python -m compileall -q src tests", "passed": true},
+  "langgraph_version": "1.0.5",
+  "course_version_supplied": false,
+  "graph_tests": {"status": "pending Colab execution"},
+  "colab": {"status": "pending"},
+  "live_model": {"status": "not run for milestone 2 yet"}
+}

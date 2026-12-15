@@ -24,7 +24,7 @@ def main():
         if file.name == "README.md":
             text = text.replace("REPLACE_OWNER/REPLACE_REPO", f"{owner}/{repo}")
         file.write_text(text, encoding="utf-8")
-    file = root / "notebooks" / "milestone1.ipynb"
+    file = root / "notebooks" / "milestone2.ipynb"
     notebook = json.loads(file.read_text(encoding="utf-8"))
     for cell in notebook["cells"]:
         cell["source"] = [line.replace("REPLACE_OWNER/REPLACE_REPO", f"{owner}/{repo}")

@@ -1,2 +1,4 @@
-# Runtime uses only the Python standard library. Confirm this test version against the course notebook.
+# Tested project pins. The course's exact LangGraph version was not supplied.
+langgraph==1.0.5
+typing_extensions==4.15.0
 pytest==8.3.5
